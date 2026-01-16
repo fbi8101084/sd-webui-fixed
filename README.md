@@ -3,6 +3,21 @@ A web interface for Stable Diffusion, implemented using Gradio library.
 
 ![](screenshot.png)
 
+## 中文说明（本分支修正）
+本仓库包含一系列为 macOS 环境与 ControlNet Depth 的兼容性修正，已尽量以最小改动方式让 webui 可运行并支持深度控制。
+
+### 修正与新增内容
+- 修正缺失依赖造成的启动失败，避免 `midas`、`AddMiDaS`、`LatentDepth2ImageDiffusion` 不存在时直接崩溃。
+- 补上兼容性保护：`ATTENTION_MODES` 缺失、`SpatialTransformer.use_linear` 缺失时提供 fallback。
+- 引入 ControlNet 扩展并修补 Python 3.9 + pydantic 兼容问题（validator 重复与类型提示语法）。
+- 控制台预处理器兼容性处理：`mobile_sam` 失败时不阻断其余功能。
+- 新增固定版本清单：`requirements.lock.txt`。
+- ControlNet Depth 模型文件：`extensions/sd-webui-controlnet/models/control_sd15_depth.pth`。
+
+### 为什么不回推官方版本
+我和原仓库作者不熟，也对回推流程没有把握，而且这些改动是由 Codex 协助修复整理的。  
+因此选择保留在此仓库供大家使用，如果有需要再自行挑选合并。
+
 ## Features
 [Detailed feature showcase with images](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features):
 - Original txt2img and img2img modes

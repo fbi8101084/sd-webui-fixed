@@ -10,7 +10,8 @@
 #clone_dir="stable-diffusion-webui"
 
 # Commandline arguments for webui.py, for example: export COMMANDLINE_ARGS="--medvram --opt-split-attention"
-#export COMMANDLINE_ARGS=""
+#export COMMANDLINE_ARGS="--medvram --opt-split-attention"
+export COMMANDLINE_ARGS="--skip-torch-cuda-test"
 
 # python3 executable
 #python_cmd="python3"
@@ -33,9 +34,11 @@
 # Fixed git repos
 #export K_DIFFUSION_PACKAGE=""
 #export GFPGAN_PACKAGE=""
+export STABLE_DIFFUSION_REPO="https://github.com/CompVis/stable-diffusion.git"
+export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD/repositories/taming-transformers"
 
 # Fixed git commits
-#export STABLE_DIFFUSION_COMMIT_HASH=""
+export STABLE_DIFFUSION_COMMIT_HASH="21f890f9da3cfbeaba8e2ac3c425ee9e998d5229"
 #export CODEFORMER_COMMIT_HASH=""
 #export BLIP_COMMIT_HASH=""
 
